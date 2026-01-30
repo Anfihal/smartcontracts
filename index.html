@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Схема защиты частной собственности в цифровой реальности</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: linear-gradient(135deg, #0a192f, #172a45);
+            color: #333;
+            line-height: 1.6;
+            padding: 15px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 0;
+            margin-bottom: 25px;
+        }
+        
+        h1 {
+            font-size: 2.6rem;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 1.5px;
+            font-weight: normal;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 3px;
+            background: linear-gradient(to right, #d4af37, #a67c00, #d4af37);
+        }
+        
+        .subtitle {
+            color: #e6e6dc;
+            font-size: 1.35rem;
+            max-width: 850px;
+            margin: 20px auto 0;
+            padding: 18px 25px;
+            background: rgba(10, 25, 47, 0.85);
+            border-radius: 12px;
+            border-left: 4px solid #d4af37;
+            line-height: 1.7;
+            font-style: italic;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .diagram-container {
+            background: rgba(250, 248, 240, 0.95);
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #d4c8a8;
+        }
+        
+        .diagram-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #8b0000, #a52a2a, #8b4513, #5d4037, #2c1810);
+            border-radius: 6px 6px 0 0;
+        }
+        
+        .diagram-title {
+            text-align: center;
+            font-size: 2.0rem;
+            color: #2c1810;
+            margin-bottom: 30px;
+            font-weight: normal;
+            position: relative;
+            padding-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .diagram-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 2px;
+            background: #8b4513;
+            border-radius: 1px;
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .flowchart::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            bottom: 30px;
+            width: 3px;
+            background: linear-gradient(to bottom, #5d4037, #3e2723, #2c1810);
+            transform: translateX(-50%);
+            border-radius: 1.5px;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            width: 100%;
+            margin: 22px 0;
+            position: relative;
+            z-index: 2;
+            align-items: center;
+        }
+        
+        .step-number {
+            min-width: 40px;
+            height: 40px;
+            background: #d4af37;
+            color: #2c1810;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-right: 22px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+            border: 2px solid #8b4513;
+            font-family: "Times New Roman", Times, serif;
+        }
+        
+        .step-content {
+            background: #fffdf8;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            flex: 1;
+            position: relative;
+            border-left: 4px solid #8b4513;
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .step-content:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+            border-left: 4px solid #a52a2a;
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            color: #2c1810;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+        
+        .step-description {
+            color: #3e2723;
+            font-size: 1.12rem;
+            line-height: 1.75;
+            text-align: justify;
+        }
+        
+        .security-badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: white;
+            z-index: 10;
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.2;
+            padding: 3px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+        
+        .security-badge::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2e7d32;
+            border-radius: 50%;
+            z-index: -1;
+            transform: rotate(12deg);
+        }
+        
+        .step:nth-child(2) .security-badge::before {
+            background: #1565c0;
+            transform: rotate(-8deg);
+        }
+        
+        .step:nth-child(4) .security-badge::before {
+            background: #4a148c;
+            transform: rotate(6deg);
+        }
+        
+        .step:nth-child(6) .security-badge::before {
+            background: #c62828;
+            transform: rotate(-10deg);
+        }
+        
+        .step:nth-child(8) .security-badge::before {
+            background: #00695c;
+            transform: rotate(8deg);
+        }
+        
+        .key-principles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed #8b4513;
+        }
+        
+        .principle-card {
+            background: rgba(245, 240, 225, 0.85);
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            border: 1px solid #d4c8a8;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .principle-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 0;
+            transform: rotate(25deg);
+        }
+        
+        .principle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border-color: #a52a2a;
+        }
+        
+        .principle-icon {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            color: #5d4037;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .principle-title {
+            font-size: 1.6rem;
+            color: #2c1810;
+            margin-bottom: 12px;
+            font-weight: normal;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+        
+        .principle-desc {
+            color: #3e2723;
+            font-size: 1.08rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+            text-align: justify;
+        }
+        
+        footer {
+            text-align: center;
+            color: #e6e6dc;
+            padding: 22px 15px;
+            margin-top: 20px;
+            font-size: 1.08rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            line-height: 1.7;
+            font-style: italic;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        @media (max-width: 768px) {
+            .step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 15px;
+                min-width: 38px;
+                height: 38px;
+                font-size: 1.35rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+            
+            h1::after {
+                width: 80%;
+                bottom: -8px;
+            }
+            
+            .subtitle {
+                font-size: 1.15rem;
+                padding: 15px 20px;
+                margin-top: 15px;
+            }
+            
+            .diagram-container {
+                padding: 22px 15px;
+                margin: 20px 0;
+            }
+            
+            .diagram-title {
+                font-size: 1.8rem;
+                margin-bottom: 25px;
+            }
+            
+            .step-title {
+                font-size: 1.35rem;
+            }
+            
+            .step-description {
+                font-size: 1.05rem;
+            }
+            
+            .security-badge {
+                width: 60px;
+                height: 60px;
+                font-size: 0.75rem;
+                top: -10px;
+                right: -10px;
+                padding: 2px;
+            }
+            
+            .key-principles {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: 30px;
+            }
+            
+            .principle-icon {
+                font-size: 2.8rem;
+            }
+            
+            .principle-title {
+                font-size: 1.45rem;
+            }
+            
+            .principle-desc {
+                font-size: 1.03rem;
+            }
+            
+            footer {
+                font-size: 1rem;
+                padding: 18px 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.95rem;
+            }
+            
+            .subtitle {
+                font-size: 1.05rem;
+                padding: 12px 15px;
+            }
+            
+            .diagram-container {
+                padding: 18px 12px;
+            }
+            
+            .diagram-title {
+                font-size: 1.65rem;
+            }
+            
+            .step-number {
+                min-width: 36px;
+                height: 36px;
+                font-size: 1.25rem;
+                margin-bottom: 12px;
+            }
+            
+            .step-title {
+                font-size: 1.25rem;
+            }
+            
+            .step-description {
+                font-size: 1rem;
+            }
+            
+            .security-badge {
+                width: 55px;
+                height: 55px;
+                font-size: 0.7rem;
+            }
+            
+            .principle-icon {
+                font-size: 2.5rem;
+            }
+            
+            .principle-title {
+                font-size: 1.35rem;
+            }
+            
+            .principle-desc {
+                font-size: 0.98rem;
+            }
+            
+            footer {
+                font-size: 0.95rem;
+                padding: 15px 8px;
+            }
+        }
+        
+        /* Гарантия, что текст никогда не выйдет за рамки */
+        .step-content, .subtitle, .principle-desc, footer p {
+            word-break: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>СХЕМА ЗАЩИТЫ ЧАСТНОЙ СОБСТВЕННОСТИ</h1>
+            <p class="subtitle">В цифровой реальности при заключении смарт-контрактов: комплексный подход к обеспечению безопасности, конфиденциальности и прав собственности в условиях цифровой трансформации экономики</p>
+        </header>
+        
+        <main class="diagram-container">
+            <h2 class="diagram-title">Механизм защиты частной собственности при работе со смарт-контрактами</h2>
+            
+            <div class="flowchart">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="security-badge">KYC/AML</div>
+                        <h3 class="step-title">Идентификация и верификация личности</h3>
+                        <p class="step-description">Биометрическая аутентификация, цифровые удостоверения личности, проверка через государственные реестры и блокчейн-идентификаторы для подтверждения правомочности участников сделки.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="security-badge">Шифрование</div>
+                        <h3 class="step-title">Токенизация объекта собственности</h3>
+                        <p class="step-description">Преобразование прав собственности в цифровые токены с привязкой к реальному активу, использование неизменяемых хеш-сумм для подтверждения подлинности и целостности объекта сделки.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Формирование условий смарт-контракта</h3>
+                        <p class="step-description">Программирование условий сделки с включением защитных клаузул: временные замки, многофакторное подтверждение, ограничения на передачу прав и автоматические триггеры для защиты от мошенничества.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="security-badge">ZK-Proofs</div>
+                        <h3 class="step-title">Конфиденциальность данных</h3>
+                        <p class="step-description">Применение доказательств с нулевым разглашением (ZK-Proofs), гомоморфное шифрование и сегрегация данных для обеспечения приватности коммерческой информации при публичной верификации условий контракта.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Мультиподпись и распределенное одобрение</h3>
+                        <p class="step-description">Требование совместного подтверждения действий несколькими независимыми сторонами (доверенные третьи лица, нотариусы, регуляторы) для критических операций с объектом собственности.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="security-badge">Оракулы</div>
+                        <h3 class="step-title">Интеграция с внешними системами</h3>
+                        <p class="step-description">Безопасное подключение к государственным реестрам, судебным базам и финансовым системам через децентрализованные оракулы для автоматической верификации юридических фактов и условий исполнения контракта.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Исполнение и мониторинг</h3>
+                        <p class="step-description">Автоматическое исполнение условий при наступлении триггерных событий с непрерывным аудитом в реальном времени, фиксация всех действий в неизменяемом журнале транзакций.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-content">
+                        <div class="security-badge">Арбитраж</div>
+                        <h3 class="step-title">Механизмы разрешения споров</h3>
+                        <p class="step-description">Встроенные процедуры медиации и арбитража с участием независимых экспертов, возможность приостановки исполнения контракта и обращения в традиционные судебные инстанции при нарушении прав собственности.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">9</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Регистрация прав в гибридной системе</h3>
+                        <p class="step-description">Синхронизация результатов исполнения смарт-контракта с государственными реестрами прав собственности, создание юридически значимых цифровых записей с двойным подтверждением (блокчейн + традиционные институты).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="key-principles">
+                <div class="principle-card">
+                    <div class="principle-icon">⚖️</div>
+                    <h3 class="principle-title">Юридическая сила</h3>
+                    <p class="principle-desc">Соответствие национальному и международному законодательству, признание смарт-контрактов в судебной практике</p>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-icon">🔒</div>
+                    <h3 class="principle-title">Кибербезопасность</h3>
+                    <p class="principle-desc">Защита от хакерских атак, утечек данных и несанкционированного доступа на всех этапах жизненного цикла контракта</p>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-icon">🔄</div>
+                    <h3 class="principle-title">Взаимодействие систем</h3>
+                    <p class="principle-desc">Совместимость с традиционными правовыми системами и цифровыми платформами для обеспечения преемственности прав</p>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-icon">👁️</div>
+                    <h3 class="principle-title">Прозрачность и аудит</h3>
+                    <p class="principle-desc">Возможность независимой проверки условий и исполнения контракта при сохранении конфиденциальности коммерческой тайны</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Схема разработана с учетом современных требований к защите цифровых активов | Актуально на январь 2026 года</p>
+            <p>Интеграция технологий блокчейна, криптографии и правовых механизмов для обеспечения неприкосновенности частной собственности в цифровой экономике</p>
+        </footer>
+    </div>
+</body>
+</html>
